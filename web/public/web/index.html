@@ -23,8 +23,8 @@
 <label>Ürün başına katkı (₺)<input name="margin" type="number" min="0.01" step="0.01" required></label>
 <label>Aylık çalışma günü<input name="days" type="number" min="1" max="31" required></label>
 <label>Tahmini günlük sipariş<input name="sales" type="number" min="1" required></label>
-</div><div class="row"><button type="button" id="example">Örnek değerleri doldur</button><button class="primary">Simülasyonu çalıştır</button></div></form>
-<div id="numbers" aria-live="polite"></div>
+</div><div class="row"><button type="button" id="example">Örnek değerleri doldur</button><button type="reset">Temizle</button><button type="submit" class="primary">Simülasyonu çalıştır</button></div></form>
+<p id="calcStatus" role="status"></p><div id="numbers"></div>
 <details><summary>Nasıl hesaplandı?</summary>Günlük başa baş satış adedi = Aylık sabit gider ÷ (Ürün başına katkı × Çalışma günü). Sonuç tam siparişe yukarı yuvarlanır. Senaryolar tahminidir, kâr garantisi sunmaz.</details></section>
 <footer><a href="ilceler.html">Çevrimdışı ilçe ve maliyet karşılaştırması →</a> <a href="#start">Başa dön ↑</a></footer>
 </main><script src="iller.js"></script><script src="sectors.js"></script><script src="leaflet.js"></script><script src="app.js"></script></html>

@@ -197,13 +197,29 @@ $('search').onsubmit=e=>{
  run({city:city.value,radiusM:+$('radius').value,profile:mode==='family'?'family':'entrepreneur',text:query.value.trim()})
 }
 const calc=$('calc'),numbers=$('numbers')
-calc.oninput=()=>numbers.replaceChildren()
+const calcStatus=$('calcStatus')
+let runCount=0
+function clearCalculation(){
+ numbers.replaceChildren()
+ numbers.style.minHeight=''
+ calcStatus.textContent=''
+}
+calc.onreset=clearCalculation
+calc.oninput=()=>{
+ if(numbers.childElementCount)numbers.style.minHeight=numbers.offsetHeight+'px'
+ numbers.replaceChildren()
+ calcStatus.textContent='Yeni değerlerle hesaplamak için simülasyonu çalıştır.'
+}
+calc.addEventListener('invalid',()=>{
+ calcStatus.textContent='İşaretli alanı kontrol et. Gün sayısı 1–31 arasında, sipariş sayısı pozitif tam sayı olmalı.'
+},true)
 $('example').onclick=()=>{
  ;[90000,75,26,60].forEach((v,i)=>calc.elements[i].value=v)
  calc.requestSubmit()
 }
 calc.onsubmit=e=>{
  e.preventDefault()
+ clearCalculation()
  const [fixed,margin,days,sales]=Array.from(calc.querySelectorAll('input'),el=>el.valueAsNumber)
  const cost=Math.round(fixed*100),unit=Math.round(margin*100)
  if(![cost,unit,unit*days*sales*120].every(Number.isSafeInteger)){numbers.textContent='Daha küçük değerler gir.';return}
@@ -212,4 +228,7 @@ calc.onsubmit=e=>{
   const amount=Math.round(unit*days*sales*pct/100)-cost
   return '<div><small>'+['%20 düşük satış','Temel senaryo','%20 yüksek satış'][i]+'</small><strong class="'+(amount<0?'loss':'')+'">'+money(amount/100)+'</strong>'+String(sales*pct/100).replace('.',',')+' sipariş / gün</div>'
  }).join('')+'</div>'
+ runCount++
+ calcStatus.textContent=runCount+'. hesaplama tamamlandı · Temel senaryo '+money((unit*days*sales-cost)/100)
+ calcStatus.scrollIntoView({block:'nearest'})
 }
