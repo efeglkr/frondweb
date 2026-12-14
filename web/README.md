@@ -1,48 +1,92 @@
-# Muhit
+# MUHİT | Şehir Atlası
 
-Bu Türkçe anlatım sitesinde iş ve yaşam için yer seçimini ele alan sekiz bölüm bulunur. Şehir, gözlemler ve örnekler temsilidir. Site konum veya kamera erişimi istemez. Harita servisi, kullanıcı hesabı, veri aktarımı ve canlı analiz içermez.
+**Bir işletme açmak veya ev aramak için şehrin hangi bölgelerinden başlamalıyım?**
 
-## Sunum
+MUHİT, bu soruyu henüz bir mahalle seçmeden araştırmayı sağlar. Kullanıcı bir il seçer ve ihtiyacını Türkçe anlatır. Uygulama, önerilen bölgeleri haritada gösterir ve her önerinin arkasındaki çevre, ulaşım ve rekabet verilerini açıklar. Girişimciler ayrıca kendi maliyetleriyle günlük kaç siparişte başa baş noktasına ulaşacaklarını hesaplayabilir.
 
-`web` klasöründe `npm ci` ve `npm run offline` komutlarını çalıştırın. Ardından **Muhit.html** dosyasını güncel bir tarayıcıda açın. Bu tek dosya, görselleri, yazı tiplerini ve kodu içerir. Tarayıcı yerel dosyaları engelliyorsa aşağıdaki HTTP seçeneğini kullanın.
+[**Çalıştırılabilir ZIP’i indir**](https://github.com/efeglkr/frondweb/raw/refs/heads/web/muhit-mobil/Muhit.zip) · [Örnek analiz](#örnek-analiz) · [Finansal simülasyon](#finansal-simülasyon) · [Teknik yapı](#teknik-yapı)
 
-Sayfayı kaydırın veya ok tuşlarıyla ilerleyin. Home ve End ilk ve son bölüme gider. Menü üzerinden doğrudan bölüm seçebilirsiniz. Otomatik gezi, menü ve proje bilgisi açıkken bekler. Elle kaydırınca durur. Escape açık pencereyi kapatır veya geziyi durdurur.
+## İlk çalıştırma
 
-## HTTP ile açma ve yayınlama
+ZIP’in tamamını aynı klasöre çıkarın. Güncel bir tarayıcı yeterlidir.
 
-`npm run build` derlenmiş sürümü **dist/** klasörüne yazar. Bu klasörün içeriğini bir statik sunucuya veya GitHub Pages alt dizinine kopyalayabilirsiniz. Yerel önizleme için proje dizininde Python 3 ile aşağıdaki komutu çalıştırın ve http://localhost:3000 adresini açın.
+| Açılacak dosya | Ne sunar? |
+| --- | --- |
+| **`Baslat.html`** | Doğrudan analiz uygulamasını açar. İl seçimi, bölge önerileri, harita ve finansal simülasyon buradadır. |
+| **`Muhit.html`** | Projenin çıkış noktasını sekiz bölümlük bir şehir turuyla anlatır. **Web’de dene** düğmesi analiz uygulamasına geçer. |
+
+Bölge analizi, harita ve ilanlar internet bağlantısı gerektirir. Sunum, finansal simülasyon ve ayrı ilçe karşılaştırma ekranı çevrimdışı çalışır.
+
+## Örnek analiz
+
+> Hastaneye yakın çiçekçi açmak istiyorum.
+
+1. **Girişimci** sekmesinde **İzmir** ilini ve **800 m** analiz yarıçapını seçin.
+2. **Çiçekçi** örneğine, ardından **Analiz et** düğmesine basın. İlçe seçmeden il genelindeki önerileri görebilirsiniz.
+3. İlk iki bölgenin **Neden burası?** ve **Detaylı rekabet analizi** bölümlerini karşılaştırın. Hastaneye yakınlık ve rakip sayısı aynı bölgeyi mi öne çıkarıyor?
+4. **Haritada göster** ile bir bölgeye yaklaşın. **Tüm bölgeleri göster** ile önerileri yeniden birlikte görün.
+
+![İzmir Körfezi çevresinde önerilen üç bölge ve analiz yarıçapları](docs/izmir.png)
+
+*İzmir’deki örnek sorguda servis 489 çevreyi inceledi ve ilk sırada Murat Reis’i önerdi. Numaralar öneri sırasını, çemberler seçilen yarıçapı gösterir. Veri güncellendikçe sıralama değişebilir.*
+
+### Aynı şehirde farklı ihtiyaçlar
+
+| Kullanım | Denenecek örnek | İncelenecek sonuç |
+| --- | --- | --- |
+| Girişimci | Üniversiteye yakın kafe açmak istiyorum. Aylık kiram en fazla 30 bin TL olsun. | Rakipler, ulaşım, eşleşen ilanlar ve ruhsat için kontrol edilecek koşullar |
+| Aile ve yaşam | Okula ve parka yakın kiralık ev arıyorum. | Okul, park, günlük ihtiyaçlar ve toplu taşıma erişimi |
+| Sektör karşılaştır | Kafe ve fırın seçin. | Her sektörün ilk önerisi, uygunluk puanı, rakip sayısı ve arz açığı endeksi |
+
+Uygulamada **81 il**, **43 sektör** ve **400, 800 veya 1.500 metre** yarıçap seçenekleri bulunur. Sektör karşılaştırmasında her iş kolu ayrı sorgulanır. İki kart farklı mahalleleri gösterebilir.
+
+## Finansal simülasyon
+
+**Bir konum uygun görünse bile işletme giderlerini karşılayabilir mi?** Simülasyon bu soruyu kullanıcının satış varsayımlarıyla inceler. Harita puanı satış tahminine dönüştürülmez.
+
+**Simülasyon → Örnek değerleri doldur** seçeneğiyle aylık 90.000 ₺ sabit gider, sipariş başına 75 ₺ katkı, 26 çalışma günü ve günde 60 sipariş üzerinden hesaplama yapılır. Katkı payı, satış fiyatından siparişe ait değişken maliyetlerin çıkarılmasıyla bulunur.
+
+**Günlük başa baş noktası** = 90.000 ÷ (75 × 26) ≈ 46,15 → **47 sipariş**
+
+| Senaryo | Günlük sipariş | Sabit giderler sonrası aylık tutar |
+| --- | ---: | ---: |
+| %20 düşük satış | 48 | 3.600 ₺ |
+| Temel senaryo | 60 | 27.000 ₺ |
+| %20 yüksek satış | 72 | 50.400 ₺ |
+
+Örnekte satışlar %20 düştüğünde günlük sipariş sayısı başa baş eşiğinin yalnızca bir sipariş üzerinde kalır. **Tahmini günlük sipariş** değerini **46** yapıp **Simülasyonu çalıştır** düğmesine yeniden basın. Temel senaryoda aylık **300 ₺ açık** oluşur. Bu tutarlar yalnızca girilen giderleri kapsar.
+
+## Sonuçları yorumlarken
+
+- **Uygunluk puanı** bölgeleri karşılaştırmaya yardımcı olur. Yüksek puan veya az sayıda kayıtlı rakip, müşteri talebini tek başına kanıtlamaz.
+- **Mesafeler** kuş uçuşudur. Rekabet analizindeki mesafe halkaları iç içe geçtiği için rakip sayıları toplanmaz.
+- **Kısmi veri** uyarısı görüldüğünde saha kontrolü özellikle önemlidir. İlanın güncelliğini kaynağından, ruhsat koşullarını ilgili kurumdan doğrulayın.
+
+## Teknik yapı
+
+| Bileşen | Görevi |
+| --- | --- |
+| [Şehir Atlası](src/main.js) | Vite ve Three.js ile etkileşimli sunum. WebGL 2 kullanılamadığında önceden hazırlanmış görselleri kullanır. |
+| [Web uygulaması](public/web/index.html) ve [uygulama mantığı](public/web/app.js) | Formları yönetir, MUHİT servisini çağırır, sonuç kartlarını oluşturur ve finansal hesapları tarayıcıda yapar. |
+| [Leaflet](public/web/leaflet-LICENSE.txt) ve Esri World Topographic Map | Önerileri, rakipleri, ilanları ve analiz çemberlerini haritada gösterir. |
+| [Çevrimdışı karşılaştırma](public/web/ilceler.html) | [Türkiye API](https://turkiyeapi.dev/api/v1/provinces) verilerinin yerel kopyasıyla iki ilçenin nüfusunu, yoğunluğunu ve maliyet senaryolarını karşılaştırır. |
+
+**Veri akışı ve gizlilik.** Bölge analizi sırasında seçilen il, profil, yarıçap, varsa sektör ve yazılan metin MUHİT servisinin `POST /v3/analyze` uç noktasına gönderilir. Metne kişisel bilgi eklemeyin. Bölge sıralamasını harici servis hesaplar. Web arayüzü, servisin döndürdüğü gerekçeleri, veri tarihini ve kaynak bağlantılarını gösterir. Finansal formdaki tutarlar bu isteğe dahil edilmez.
+
+### Kaynak koddan çalıştırma
+
+Node.js 22.12 veya daha yeni bir LTS sürümü önerilir. Depo kökünden başlayın.
 
 ```sh
-python3 -m http.server 3000 --directory dist
-```
-
-## Geliştirme
-
-Node.js 22.12 veya daha yeni bir LTS sürümü önerilir. Proje klasöründe bağımlılıkları yükleyip geliştirme sunucusunu başlatın.
-
-```sh
+cd web
 npm ci
 npm run dev
 ```
 
-- `npm run build` komutu statik siteyi oluşturur.
-- `npm run offline` komutu siteyi yeniden derler ve tek HTML dosyasını yeniler.
-- `src/story.js` bölüm metinlerini, `index.html` misyon ve vizyonu ve gezinme yapısını içerir.
-- `src/main.js` kaydırma, otomatik gezi, klavye ve pencere davranışını yönetir.
-- `src/marks.js` simgeleri ve panoramaların üzerindeki bağlantıları çizer.
-- `src/model.js` mahallenin geometrisini, malzemelerini ve aydınlatmasını oluşturur.
-- `src/city.js` kamera rotasını, işaretleri ve bölüm bağlantılarını yönetir.
-- `src/style.css` tipografiyi ve farklı ekran düzenlerini belirler.
+Terminalde gösterilen yerel adresi açın. Sunum ana sayfada, analiz uygulaması ise `/web/index.html` yolundadır.
 
-## Görsel kaynaklar ve hareket
+- `npm run build` yayımlanabilir statik dosyaları `dist/` altında oluşturur.
+- `npm run preview` son derlemeyi yerel olarak sunar.
+- `npm run offline` sunum için `Muhit.html` dosyasını üretir. **Web’de dene** bağlantısının çalışması için `public/` klasörünü dosyanın yanında tutun.
 
-Açılışta src/showcase.js içinde yedi ekran bulunur. Finalde uygulamanın tanıtım, ilan ve bölge analizi ekranlarından oluşan bir kolaj gösterilir. Aradaki bölümlerde Three.js ile oluşturulmuş tek bir mahalle modeli ve perspektif kamera bulunur. WebGL 2 kullanılamazsa aynı modelden alınan altı adet 1536 × 960 piksel WebP görüntü devreye girer. Kamera veya model değişirse public/sahneler klasöründeki görüntüleri de güncelleyin.
-
-1255 svh yüksekliğindeki sayfanın kaydırılabilir mesafesi 0 ile 7 arasında bir ilerleme değerine çevrilir. requestAnimationFrame, hareket sırasında bu değeri ve arayüzü günceller. Odak noktası, mesafe, yatay ve düşey kamera açıları ara noktalarla hesaplanır. src/life.js araçları ve yayaları kaydırmadan bağımsız hareket ettirir. Sekme gizlenince çizim durur. Hareket azaltma tercihinde kamera doğrudan bölüm kadrajına geçer. Çizim çözünürlüğü ekran boyutuna göre değişir. Piksel oranı 2,25 ve toplam çizim alanı yaklaşık 3,2 milyon piksel ile sınırlıdır. Gerçek kare hızı donanıma bağlıdır.
-
-Three.js, Newsreader ve Manrope lisansları public/lisanslar ve dist/lisanslar klasörlerinde ve tek HTML dosyasının sonunda bulunur.
-
-## Muhit-tin ve mağazalar
-
-src/panels.js içindeki stores nesnesine App Store ve Google Play uygulama adreslerini ekleyin. Adresi boş olan mağazalar gizlenir. Muhit-tin aynı dosyadaki yerel soru kalıplarından yanıt seçer. Mesajlar tarayıcı belleğinde kalır ve sohbet kapatıldığında silinir.
-Menünün 09 numaralı maddesi misyonu ve vizyonu açar. Konya örnekleriyle çalışan web denemesi public/web/index.html içindedir.
+[Sunumun teknik ayrıntıları, klavye kontrolleri ve lisanslar](docs/sunum.md)
