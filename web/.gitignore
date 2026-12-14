@@ -1,0 +1,5 @@
+node_modules/
+dist/
+/Muhit.html
+.env*
+!.env.example

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061828">
+  <title>MUHİT Şehir Atlası | İşin ve yaşamın için doğru muhiti keşfet</title>
+  <meta name="description" content="İş yeri açarken, yeni şube planlarken veya taşınırken MUHİT ile bölgeleri haritada karşılaştır. Önerilerin nedenlerini gör ve web üzerinden örneklerle dene.">
+  <link rel="icon" href="./isaret.svg">
+  <link rel="preload" as="image" href="./map.webp">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="length"></div>
+<div id="stage">
+  <div class="view" aria-hidden="true">
+    <div id="reserve"></div>
+    <canvas id="world"></canvas>
+    <div id="opening"></div>
+    <div id="closing"></div>
+    <div class="shade"></div>
+    <div id="labels"></div>
+  </div>
+  <div id="devices" aria-hidden="true"></div>
+  <div id="final-collage" aria-hidden="true"></div>
+  <header>
+    <button class="brand" id="home" aria-label="Muhit, başlangıca dön"><img src="./isaret.svg" alt="">MUHİT</button>
+    <div class="tools">
+      <a class="webTry webButton" id="header-web-link" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web’de dene <span aria-hidden="true"></span></a>
+      <button data-panel="app" class="getApp">İndir</button><button id="tour" aria-pressed="false" aria-label="Otomatik gezi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5Q4 1 5.4 1.9L14 7.2Q15 8 14 8.8L5.4 14.1Q4 15 4 13.5Z"/><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg><span>Otomatik gezi</span></button>
+      <button id="menu" aria-haspopup="dialog" aria-label="Bölüm menüsü"><span>Menü</span><i></i></button>
+    </div>
+  </header>
+  <main id="story" aria-live="polite" aria-atomic="true"></main>
+
+  <button id="ask" data-panel="chat" aria-label="Muhit-tin ile sohbet et"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4Z"/><path d="M6 11h2m3 0h2m3 0h2"/></svg><span>Muhit-tin</span></button><footer>
+    <div id="counter" aria-hidden="true"><span>01</span><div><i></i></div>08</div>
+    <button id="scroll"><i></i><span>Keşfetmek için kaydır</span></button>
+    <button id="next"><span>Sonraki bölüm</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></i></button>
+  </footer>
+  <noscript>Muhit hikâyesini görüntülemek için JavaScript’i etkinleştirin.</noscript>
+</div>
+<dialog id="demo" aria-label="Muhit uygulamasından örnek ekranlar">
+<button class="close" aria-label="Kapat" autofocus></button>
+<div id="sample"></div>
+<div class="browse"><button aria-label="Önceki ekran">←</button><strong aria-live="polite"></strong><button aria-label="Sonraki ekran">→</button></div>
+</dialog>
+<dialog id="chapters" aria-labelledby="chapTitle">
+  <div class="dialogTop"><h2 id="chapTitle">Bölümler</h2><button aria-label="Menüyü kapat" class="close" autofocus></button></div>
+  <nav aria-label="Bölüm seçimi"></nav>
+<div id="sections"><a class="webTry" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web’de dene</a></div></dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+<div class="dialogTop"><h2 id="aboutTitle"></h2><button aria-label="Kapat" class="close" autofocus></button></div>
+<article id="mission"><h3>Misyonumuz</h3><p>İnsanların iş ve yaşam için yer seçerken ihtiyaç duyduğu şehir verilerini anlaşılır, karşılaştırılabilir önerilere dönüştürüyoruz.</p><h3>Öneriler nasıl oluşur?</h3><p>Yapay zekâ, yazdığın cümleden ne aradığını belirler. MUHİT, seçtiğin mesafedeki işletmeleri, okulları, parkları ve durakları ihtiyacına göre değerlendirir. Sonuç kartları her bölgenin neden öne çıktığını gösterir.</p></article>
+<article id="vision"><h3>Vizyonumuz</h3><p>Kentteki hizmetlerin nerede yoğunlaştığını ve hangi bölgelerde yeni hizmetlerin araştırılmaya değer olduğunu görünür kılarak daha dengeli şehirlerin planlanmasına katkı sunmak istiyoruz.</p><h3>Mahallenin sesi</h3><p>Sabah ve akşam aynı sokaktan geç. Esnafa teslimat araçlarının nerede durduğunu sor. Okul yolundaki geçitleri kontrol et, parka ve durağa yürüyüşünü zamanla. Gözlemlerini haritadaki önerilerle karşılaştır.</p></article>
+<article id="contact"><p>Bir adres seç. Gmail’de alıcısı hazır bir e-posta açılır.</p></article>
+<article id="app"><a class="webTry" href="./web/index.html" target="_blank" rel="noopener noreferrer">Web’de dene</a><p>Konya’daki örnek bölgeleri web üzerinden karşılaştırabilirsin.</p></article>
+<section id="chat"><div role="log" aria-live="polite" id="log"><p>Merhaba, ben Muhit-tin. MUHİT’in nasıl çalıştığını, kimler için tasarlandığını veya uygulamayı nasıl deneyebileceğini anlatabilirim.</p></div>
+<div id="suggest"><button>Kimler için?</button><button>Nasıl çalışır?</button><button>Nasıl denerim?</button></div>
+<form><input aria-label="Muhit hakkında soru" placeholder="MUHİT hakkında sor…" autocomplete="off" maxlength="240" required><button>Gönder</button></form><small>Hazır yanıtlarla yardımcı oluyorum. Kişisel bilgi paylaşma.</small></section>
+</dialog>
+<script type="module" src="./src/main.js"></script></body></html>
