@@ -44,5 +44,5 @@ Three.js, Newsreader ve Manrope lisansları public/lisanslar ve dist/lisanslar k
 
 ## Muhit-tin ve mağazalar
 
-src/panels.js içindeki stores nesnesine App Store ve Google Play uygulama adreslerini ekleyin. Boş değerler Yakında olarak gösterilir. Muhit-tin aynı dosyadaki yerel soru kalıplarından yanıt seçer. Mesajlar tarayıcı belleğinde kalır ve sohbet kapatıldığında silinir.
+src/panels.js içindeki stores nesnesine App Store ve Google Play uygulama adreslerini ekleyin. Adresi boş olan mağazalar gizlenir. Muhit-tin aynı dosyadaki yerel soru kalıplarından yanıt seçer. Mesajlar tarayıcı belleğinde kalır ve sohbet kapatıldığında silinir.
 Menünün 09 numaralı maddesi misyonu ve vizyonu açar. Konya örnekleriyle çalışan web denemesi public/web/index.html içindedir.

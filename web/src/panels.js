@@ -8,7 +8,7 @@ const titles = {
   mission: 'Misyon ve vizyon',
   vision: 'Vizyonumuz',
   contact: 'İletişim',
-  app: 'Mobil uygulama yakında',
+  app: 'İndir',
   chat: 'Muhit-tin',
 }
 function normalize(input) {
@@ -68,7 +68,7 @@ export function initPanels(menu, dialog, openDialog) {
   if (Object.values(stores).some(Boolean))
     $('#app p').textContent = 'Uygulamayı indir'
   for (const [title, url] of Object.entries(stores))
-    link($('#app'), title + (url ? '' : ' · Yakında'), url)
+    if (url) link($('#app'), title + ' · İndir', url)
   let talk = conversation()
   function send(text) {
     if (!text.trim()) return
@@ -105,7 +105,7 @@ const answers = [
  [/vizyon/, 'Hizmetlerin nerede yoğunlaştığını ve yeni hizmetlerin nerede araştırılabileceğini göstererek daha dengeli şehirlerin planlanmasına katkı sunmak istiyoruz.','Mahallede az sayıda işletme bulunması tek başına talep olduğunu göstermez.'],
  [/iletisim|posta|mail|ulasabil/, 'Menüden İletişim’i seç. Üç adresten birine dokununca Gmail’de alıcısı hazır bir ileti açılır.', 'Göndermeden önce alıcıyı kontrol edebilirsin.'],
  [/gizlilik|kamera|kisisel/, 'Bu tanıtım sitesi konum veya kamera izni istemez. Sohbeti kapatınca mesajlar silinir.', 'Örnekleri denerken ev adresi veya telefon numarası paylaşmana gerek yok.'],
- [/web|denem|dener|deney|dene$|indir|mobil|telefon|android|ios|magaza|app store|play store|ucret/, 'Mobil uygulama yakında. Üstteki “Web’de dene” bağlantısıyla Konya’da bir kafe, fırın veya aile için hazırlanmış örnekleri karşılaştırabilirsin.', 'Bir örnek seç, ardından mesafeyi değiştir. Harita ve kartlar örnek verilerle güncellenir.'],
+ [/web|denem|dener|deney|dene$|indir|mobil|telefon|android|ios|magaza|app store|play store|ucret/, 'Üstteki “Web’de dene” bağlantısıyla Konya’da bir kafe, fırın veya aile için hazırlanmış örnekleri karşılaştırabilirsin.', 'Bir örnek seç, ardından mesafeyi değiştir. Harita ve kartlar örnek verilerle güncellenir.'],
  [/kimler|kime|kim kullan|kim icin|muhit nedir|ne ise|amac|ne yapi|sen kimsin/, 'MUHİT, ilk dükkânını açacak esnafa, yeni şube planlayan girişimcilere ve taşınacak ailelere bölgeleri karşılaştırmada yardımcı olan bir akıllı şehir uygulaması.', 'Bir aile için okul yolu, bir kafe için kampüse yakınlık öne çıkabilir.'],
  [/hangi il|hangi sehir|kac il|81 il|kapsam/, 'Web denemesinde Konya örnekleri var. Uygulamada şehrini seçip ihtiyacını günlük dille anlatırsın.', 'Bir örnekle başlamak için “Web’de dene” bağlantısını aç.'],
  [/puan|siralama|100|gerekce|neden one/, 'Puan, seçtiğin ihtiyaca göre 100 üzerinden hesaplanır. Kafe için kampüs ve rakip sayısı, aile için okul ve parka erişim önem kazanabilir.', 'Sonuç kartında puanı etkileyen verileri incele. Yüksek puan kazanç garantisi vermez.'],

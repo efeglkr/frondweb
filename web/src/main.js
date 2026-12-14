@@ -64,7 +64,7 @@ function updateChapter(index) {
       ? '<div class="audience">İlk dükkânını açarken, yeni bir şube planlarken veya taşınırken hangi bölgeleri araştırmaya değer bulacağını gör.</div><button class="action" aria-haspopup="dialog">Örnek ekranları gör <b aria-hidden="true">→</b></button>'
       : '') +
     (index === end
-      ? '<div class="final-actions"><button class="action" aria-haspopup="dialog">Mobil uygulama yakında</button></div>'
+      ? '<div class="final-actions"><button class="action" aria-haspopup="dialog">İndir</button></div>'
       : '')
   if (index === 0)
     $('.action').onclick = () => {
