@@ -1,14 +1,14 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../isaret.svg"><title>MUHİT • Konum analiz asistanı</title>
 <link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="app.css">
-<header><nav><a id="home" href="../"><img src="../isaret.svg" width="32" alt=""> MUHİT</a><a href="#start">Analiz</a><a href="ilceler.html">İlçeler</a><a href="#finance">Simülasyon</a></nav></header>
+<header><nav><a id="home" href="../"><img src="../isaret.svg" width="32" alt=""> MUHİT</a><a href="#start">Analiz</a><a href="#finance">Simülasyon</a></nav></header>
 <main id="start">
 <div class="hero"><small>MUHİT-TİN &nbsp; / &nbsp; KONUM ANALİZ ASİSTANI</small>
 <h1>Bugün hangi fırsatı<br><em>keşfedelim?</em></h1>
 <p>İş fikrini veya yaşam tercihlerini anlat. Sana uygun bölgeleri birlikte keşfedelim.</p></div>
 <form id="search" class="panel">
 <div class="tabs"><button type="button" data-mode="entrepreneur">Girişimci</button><button type="button" data-mode="family">Aile ve yaşam</button><button type="button" data-mode="compare">Sektör karşılaştır</button></div>
-<div class="grid"><label>Araştırılacak şehir<select id="city" required></select></label><label>İlçe<select id="district"></select></label><label>Analiz yarıçapı<select id="radius"><option value="400">400 m</option><option value="800" selected>800 m</option><option value="1500">1.500 m</option></select></label></div>
+<div class="grid"><label>Araştırılacak il<select id="city" required></select></label><label>Analiz yarıçapı<select id="radius"><option value="400">400 m</option><option value="800" selected>800 m</option><option value="1500">1.500 m</option></select></label></div>
 <div id="pair" class="grid" hidden><label>İlk sektör<select id="a"></select></label><label>İkinci sektör<select id="b"></select></label></div>
 <label id="ask">Ne araştırmak istiyorsun?<textarea id="query" maxlength="600" rows="3" required></textarea></label>
 <div class="chips" id="examples"></div>

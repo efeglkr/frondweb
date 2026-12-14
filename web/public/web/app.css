@@ -14,6 +14,6 @@ button:disabled{opacity:.65}.chips{margin:14px 0}.chips button{font-size:14px;pa
 footer{padding:18px 0 50px}.tabs button{flex:auto}details{border-top:1px solid var(--line);margin-top:18px;padding:12px 0}summary{padding:6px 0}
 .grid>div,.stat{background:#092532;padding:16px;border-radius:14px}.grid strong,.stat strong{display:block;font-size:21px}.loss{color:#ffb5a3}
 #map{height:390px;border-radius:16px;background:#ccdedd}#notice:not(:empty){padding:16px;background:#1b494b;border-radius:12px}
-.pin{background:#083a44;color:white;border:2px solid white;border-radius:50%;text-align:center;line-height:26px;font-weight:bold}
+.pin{background:#083a44;color:white;border:2px solid white;border-radius:50%;text-align:center;line-height:19px;font-weight:bold}
 [hidden]{display:none!important}#finance,article{scroll-margin:15px}
 @media(max-width:610px){nav{font-size:13px;gap:10px}#home{font-size:14px;gap:4px}#home img{width:22px}.tabs{font-size:14px}.hero{padding-top:28px}.row button{width:100%}#map{height:300px}}

@@ -8,15 +8,10 @@ const link=(url,title)=>/^https:\/\//i.test(url)?`<a target="_blank" rel="noopen
 const stat=(label,value)=>`<div><small>${esc(label)}</small><strong>${esc(value??'—')}</strong></div>`
 const list=(label,arr)=>arr?.length?`<h3>${label}</h3><ul>${arr.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>`:''
 const sortTR=(a,b)=>a.localeCompare(b,'tr')
-const city=$('city'),district=$('district'),query=$('query'),results=$('results'),notice=$('notice')
+const city=$('city'),query=$('query'),results=$('results'),notice=$('notice')
 if(location.protocol==='file:')$('home').href='../../Muhit.html'
 for(const c of Object.keys(iller).sort(sortTR))city.add(new Option(c,c))
 city.value='Konya'
-function districts(){
- district.replaceChildren(new Option('İl genelinde araştır',''))
- for(const d of Object.keys(iller[city.value]).sort(sortTR))district.add(new Option(d,d))
-}
-districts()
 for(const s of ['a','b'])for(const [id,name] of Object.entries(sectors).sort((a,b)=>sortTR(a[1],b[1])))$(s).add(new Option(name,id))
 $('a').value='cafe'
 $('b').value='bakery'
@@ -30,8 +25,8 @@ function clearResults(){
  notice.textContent=''
  $('send').disabled=false
 }
-city.onchange=()=>{districts();clearResults()}
-for(const id of ['district','radius','a','b'])$(id).onchange=clearResults
+city.onchange=clearResults
+for(const id of ['radius','a','b'])$(id).onchange=clearResults
 query.oninput=clearResults
 const prompts={
  entrepreneur:[['Üniversiteye yakın kafe','Üniversiteye yakın kafe açmak istiyorum. Aylık kiram en fazla 30 bin TL olsun.'],['Çiçekçi','Hastaneye yakın çiçekçi açmak istiyorum.'],['Yeni şube','Fırınım için yeni şube açmak istiyorum.'],['İş kolu seç','Ne açabilirim?']],
@@ -91,7 +86,6 @@ function render(data,params){
   $('choices').append(b)
  }
  if(!ls.length&&!props.length&&!others.length){
-  if(district.value){const b=document.createElement('button');b.textContent='İlçe filtresini kaldır';b.onclick=()=>{district.value='';run({...params,district:null})};$('choices').append(b)}
   return
  }
  const content=document.createElement('div')
@@ -108,7 +102,6 @@ function render(data,params){
  results.append(content)
  $('jump').innerHTML=ls.map((l,i)=>`<a href="#area${i}">${i+1}. ${esc(l.name)}</a>`).join('')+' <a href="#listings">İlanlar ↓</a>'
  map=L.map('map',{scrollWheelZoom:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false}).setView([data.cityCenter.lat,data.cityCenter.lon],12)
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).on('tileerror',()=>{if($('mapStatus'))$('mapStatus').textContent='Bazı harita parçaları yüklenemedi. Bölge ayrıntıları aşağıda.'}).addTo(map)
  const valid=l=>Number.isFinite(l.lat)&&Number.isFinite(l.lon)
  const xy=l=>[l.lat,l.lon]
  for(const l of [...(data.competitors||[]),...props].filter(valid))L.circleMarker(xy(l),{radius:l.address?7:4,color:'white',weight:1,fillOpacity:.95,fillColor:l.address?'#882ee2':'#f57623'}).bindPopup(esc(l.address||'Rakip işletme')).addTo(map)
@@ -118,10 +111,43 @@ function render(data,params){
   if(!valid(l)){btn.disabled=true;btn.textContent='Konum bulunamadı';return}
   const circle=L.circle(xy(l),{radius:l.radiusM,color:'#027d70',weight:2,fillOpacity:.09}).addTo(map)
   bounds.extend(circle.getBounds())
-  const marker=L.marker(xy(l),{icon:L.divIcon({className:'pin',iconSize:[30,30],html:String(i+1)})}).bindPopup('<a href="#area'+i+'">'+esc(l.name)+' · '+l.score+'</a>').addTo(map)
+  const marker=L.marker(xy(l),{icon:L.divIcon({className:'pin',iconSize:[23,23],html:String(i+1)})}).bindPopup('<a href="#area'+i+'">'+esc(l.name)+' · '+l.score+'</a>').addTo(map)
   btn.onclick=()=>{ $('map').scrollIntoView({block:'center'});map.fitBounds(circle.getBounds(),{animate:false});marker.openPopup() }
  })
- if(bounds.isValid())map.fitBounds(bounds,{animate:false,padding:[15,15]})
+ function overview(){
+  if(bounds.isValid())map.fitBounds(bounds,{animate:false,padding:[22,22]})
+ }
+ overview()
+ const currentMap=map
+ const status=$('mapStatus')
+ const tiles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{
+  maxZoom:19,
+  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> Tiles © Esri, HERE, Garmin, USGS, Intermap, GIS User Community'
+ })
+ const failures=new Set()
+ function updateStatus(){
+  status.hidden=!failures.size
+ }
+ tiles.on('tileerror',({tile})=>{
+  if(currentMap!==map)return
+  failures.add(tile)
+  updateStatus()
+ }).on('tileunload',({tile})=>{failures.delete(tile);updateStatus()})
+ status.hidden=true
+ status.textContent='Harita tam yüklenemedi. '
+ const retry=document.createElement('button')
+ retry.textContent='Haritayı yenile'
+ retry.onclick=()=>{failures.clear();updateStatus();tiles.redraw()}
+ status.append(retry)
+ tiles.addTo(map)
+ L.control.scale({imperial:false}).addTo(map)
+ const reset=document.createElement('button')
+ reset.textContent='Tüm bölgeleri göster'
+ reset.onclick=overview
+ $('jump').prepend(reset)
+ ls.forEach((l,i)=>{
+  if(valid(l))content.querySelector('[data-index="'+i+'"]').insertAdjacentHTML('afterend',link('https://www.google.com/maps/search/?api=1&query='+l.lat+','+l.lon,'Google Haritalar'))
+ })
 }
 async function run(params){
  clearResults()
@@ -168,7 +194,7 @@ async function run(params){
 $('search').onsubmit=e=>{
  e.preventDefault()
  if(mode!=='compare'&&!query.value.trim()){notice.textContent='Lütfen bir analiz isteği yaz.';return}
- run({city:city.value,district:district.value||null,radiusM:+$('radius').value,profile:mode==='family'?'family':'entrepreneur',text:query.value.trim()})
+ run({city:city.value,radiusM:+$('radius').value,profile:mode==='family'?'family':'entrepreneur',text:query.value.trim()})
 }
 const calc=$('calc'),numbers=$('numbers')
 calc.oninput=()=>numbers.replaceChildren()
